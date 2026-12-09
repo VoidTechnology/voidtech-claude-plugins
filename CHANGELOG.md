@@ -1,5 +1,17 @@
 # Changelog
 
+## voidtech-core 0.21.1 - 2026-12-09
+
+SessionStart 的两个 hook 命令直接拼接 `${CLAUDE_PLUGIN_ROOT}`，没有加引号。插件安装路径含空格时，命令会被拆成多个词而执行失败，中文约定和更新检查都不会注入，且没有任何提示。Claude Code 2.1.340 的 `claude plugin validate --strict` 已把这种写法判为不通过。
+
+### Fixed
+
+- 中文约定与更新检查两个 hook 命令为插件路径加上双引号，安装路径含空格时也能正常执行。
+
+### Compatibility
+
+- 不改变 hook 的触发时机、注入内容或权限；安装路径不含空格的现有用户行为不变。
+
 ## voidtech-product 0.8.2 - 2026-12-09
 
 Product Manager subagent 的轮次上限从 20 提高到 50。完整 PRD 撰写或验收级核验需要先读现状、调研、再落盘，20 轮经常不够；而 subagent 看不到这个上限，触顶时会无声截断，交回一份看起来像完成、实际没写完的结果。上限仍保留，只作为防失控的兜底。
