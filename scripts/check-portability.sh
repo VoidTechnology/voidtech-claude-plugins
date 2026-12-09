@@ -114,8 +114,8 @@ if [[ -d plugins/voidtech-core ]]; then
 
   if jq -e '
     [.hooks.SessionStart[].hooks[].command] |
-    index("${CLAUDE_PLUGIN_ROOT}/hooks/zh-locale.sh") != null and
-    index("${CLAUDE_PLUGIN_ROOT}/hooks/check-update.sh") != null
+    index("\"${CLAUDE_PLUGIN_ROOT}/hooks/zh-locale.sh\"") != null and
+    index("\"${CLAUDE_PLUGIN_ROOT}/hooks/check-update.sh\"") != null
   ' plugins/voidtech-core/hooks/hooks.json >/dev/null 2>&1; then
     pass "SessionStart 同时注入中文约定与更新检查"
   else
