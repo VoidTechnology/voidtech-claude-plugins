@@ -1,5 +1,17 @@
 # Changelog
 
+## voidtech-engineering 0.3.1 - 2026-12-09
+
+Architect subagent 的轮次上限从 20 提高到 50。跨模块设计、重构评估需要先读调用链、项目约束和已有决策，再写出带 `file:line` 引用的方案，20 轮经常不够；而 subagent 看不到这个上限，触顶时会无声截断，交回不完整的方案。上限仍保留，只作为防失控的兜底。
+
+### Changed
+
+- `voidtech-engineering:architect` 的 `maxTurns` 由 20 调整为 50。
+
+### Compatibility
+
+- 不改变权限、工具、命令或产物结构。长任务的单次调用耗时和 token 上限相应提高。
+
 ## voidtech-core 0.21.1 - 2026-12-09
 
 SessionStart 的两个 hook 命令直接拼接 `${CLAUDE_PLUGIN_ROOT}`，没有加引号。插件安装路径含空格时，命令会被拆成多个词而执行失败，中文约定和更新检查都不会注入，且没有任何提示。Claude Code 2.1.340 的 `claude plugin validate --strict` 已把这种写法判为不通过。
